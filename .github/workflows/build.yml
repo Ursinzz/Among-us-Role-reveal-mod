@@ -17,20 +17,12 @@ jobs:
       - name: Compilar
         shell: pwsh
         run: |
-          Write-Host "=== csproj ==="
-          Get-Content RevelarFuncoes.csproj
-          Write-Host "=== nuget.config ==="
-          Get-Content nuget.config
-          Write-Host "=== restore ==="
           dotnet restore RevelarFuncoes.csproj -v minimal
-          Write-Host "=== pacote do jogo ==="
-          $p = "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam"
-          if (Test-Path $p) {
-            Get-ChildItem $p | ForEach-Object Name
-            Get-ChildItem -Recurse -File $p | Select-Object -First 30 | ForEach-Object { $_.FullName.Replace($p, '') }
-          } else {
-            Write-Host "PASTA DO PACOTE NAO EXISTE"
-          }
+          $b = "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam\2025.4.15\build"
+          Write-Host "=== props do pacote ==="
+          Get-Content "$b\AmongUs.GameLibs.Steam.props"
+          Write-Host "=== dlls Unity / Il2Cpp ==="
+          Get-ChildItem $b -Filter *.dll | Where-Object { $_.Name -match '^(Unity|Il2Cpp)' } | ForEach-Object Name
           Write-Host "=== build ==="
           dotnet build RevelarFuncoes.csproj -c Release --no-restore -v minimal
 
