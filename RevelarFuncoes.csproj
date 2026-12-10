@@ -9,11 +9,20 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <DebugType>none</DebugType>
+    <GameLibs>$(NuGetPackageRoot)amongus.gamelibs.steam\2025.4.15\build\</GameLibs>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="[2025.4.15]" />
     <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" ExcludeAssets="runtime;native" />
+  </ItemGroup>
+
+  <!-- Aponta direto para as DLLs do jogo que vieram no pacote -->
+  <ItemGroup>
+    <Reference Include="$(GameLibs)Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(GameLibs)mscorlib.dll" Private="false" />
+    <Reference Include="$(GameLibs)Il2Cpp*.dll" Private="false" />
+    <Reference Include="$(GameLibs)Unity*.dll" Private="false" />
   </ItemGroup>
 
 </Project>
