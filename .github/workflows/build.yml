@@ -14,16 +14,27 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Restaurar pacotes
-        run: dotnet restore RevelarFuncoes.csproj -v minimal
-
-      - name: Ver pacotes baixados
-        run: |
-          Get-ChildItem "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam" | Select-Object Name
-          Get-ChildItem -Recurse "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam" -Filter *.dll | Select-Object -First 12 FullName
-
       - name: Compilar
-        run: dotnet build RevelarFuncoes.csproj -c Release --no-restore
+        shell: pwsh
+        run: |
+          dotnet build RevelarFuncoes.csproj -c Release -v minimal 2>&1 | Tee-Object -FilePath build.log
+
+      - name: Resumo do erro
+        if: always()
+        shell: pwsh
+        run: |
+          "## Linhas importantes do build" >> $env:GITHUB_STEP_SUMMARY
+          '```' >> $env:GITHUB_STEP_SUMMARY
+          Select-String -Path build.log -Pattern 'NU[0-9]{4}|error' | ForEach-Object { $_.Line.Trim() } | Select-Object -Unique | Select-Object -First 25 >> $env:GITHUB_STEP_SUMMARY
+          '```' >> $env:GITHUB_STEP_SUMMARY
+          "## Pacote do jogo baixado" >> $env:GITHUB_STEP_SUMMARY
+          '```' >> $env:GITHUB_STEP_SUMMARY
+          if (Test-Path "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam") {
+            Get-ChildItem -Recurse -Depth 4 "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam" | Select-Object -First 25 -ExpandProperty FullName >> $env:GITHUB_STEP_SUMMARY
+          } else {
+            "PASTA DO PACOTE NAO EXISTE (o pacote nao foi baixado)" >> $env:GITHUB_STEP_SUMMARY
+          }
+          '```' >> $env:GITHUB_STEP_SUMMARY
 
       - name: Guardar o DLL
         uses: actions/upload-artifact@v4
