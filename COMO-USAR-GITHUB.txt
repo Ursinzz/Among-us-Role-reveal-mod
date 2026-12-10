@@ -1,0 +1,22 @@
+REVELAR FUNCOES + IMORTAL - compilando pelo GitHub (sem baixar nada no PC)
+
+1) Entre no github.com e crie um repositorio novo (pode ser privado).
+2) Suba TODOS os arquivos desta pasta para o repositorio (Add file > Upload files),
+   inclusive a pasta ".github". Se a pasta .github nao subir arrastando,
+   use Add file > Create new file, digite o nome  .github/workflows/build.yml
+   e cole o conteudo do arquivo build.yml.
+3) Va na aba "Actions". O "Compilar DLL" roda sozinho a cada envio (se nao rodar,
+   clique em "Compilar DLL" > "Run workflow").
+4) Quando ficar com o check verde, clique na execucao e, no final da pagina em
+   "Artifacts", baixe "RevelarFuncoes-dll" (vem um zip com o RevelarFuncoes.dll).
+5) Copie o RevelarFuncoes.dll para:  pasta do Among Us\BepInEx\plugins\
+6) Abra o jogo. O BepInEx (IL2CPP) precisa ja estar instalado.
+
+SE DER X VERMELHO
+Abra a execucao, clique em "Compilar" e copie a mensagem de erro que aparecer
+em vermelho; me mande que eu corrijo.
+
+USO
+- Funcoes aparecem em cima dos nomes (azul = inocente, vermelho = impostor).
+- Botao IMORTAL: so funciona se voce for o dono da sala.
+- Posicao do botao: BepInEx\config\com.privado.revelarfuncoes.cfg

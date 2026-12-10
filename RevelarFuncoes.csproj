@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RevelarFuncoes</AssemblyName>
+    <RootNamespace>RevelarFuncoes</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- As bibliotecas do jogo vem da internet (feed do BepInEx): nao precisa do Among Us instalado para compilar -->
+  <ItemGroup>
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" PrivateAssets="all" ExcludeAssets="runtime;native" />
+  </ItemGroup>
+
+</Project>
