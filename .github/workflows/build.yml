@@ -14,8 +14,16 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Restaurar pacotes
+        run: dotnet restore RevelarFuncoes.csproj -v minimal
+
+      - name: Ver pacotes baixados
+        run: |
+          Get-ChildItem "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam" | Select-Object Name
+          Get-ChildItem -Recurse "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam" -Filter *.dll | Select-Object -First 12 FullName
+
       - name: Compilar
-        run: dotnet build RevelarFuncoes.csproj -c Release
+        run: dotnet build RevelarFuncoes.csproj -c Release --no-restore
 
       - name: Guardar o DLL
         uses: actions/upload-artifact@v4
