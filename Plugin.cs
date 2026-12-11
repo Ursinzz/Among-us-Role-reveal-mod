@@ -1,5 +1,6 @@
 using BepInEx;
 using BepInEx.Configuration;
+using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
 
@@ -14,9 +15,11 @@ namespace RevelarFuncoes
         public static bool Imortal;                 // liga/desliga pelo botao
         public static ConfigEntry<float> BotaoX;    // posicao do botao (arquivo .cfg)
         public static ConfigEntry<float> BotaoY;
+        public static ManualLogSource Logger;
 
         public override void Load()
         {
+            Logger = Log;
             BotaoX = Config.Bind("Botao", "PosicaoX", 1.0f, "Distancia da borda direita da tela");
             BotaoY = Config.Bind("Botao", "PosicaoY", 3.2f, "Distancia da borda de baixo da tela");
 
