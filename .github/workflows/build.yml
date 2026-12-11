@@ -15,16 +15,7 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Compilar
-        shell: pwsh
-        run: |
-          dotnet restore RevelarFuncoes.csproj -v minimal
-          $b = "$env:USERPROFILE\.nuget\packages\amongus.gamelibs.steam\2025.4.15\build"
-          Write-Host "=== props do pacote ==="
-          Get-Content "$b\AmongUs.GameLibs.Steam.props"
-          Write-Host "=== dlls Unity / Il2Cpp ==="
-          Get-ChildItem $b -Filter *.dll | Where-Object { $_.Name -match '^(Unity|Il2Cpp)' } | ForEach-Object Name
-          Write-Host "=== build ==="
-          dotnet build RevelarFuncoes.csproj -c Release --no-restore -v minimal
+        run: dotnet build RevelarFuncoes.csproj -c Release -v minimal
 
       - name: Guardar o DLL
         uses: actions/upload-artifact@v4
