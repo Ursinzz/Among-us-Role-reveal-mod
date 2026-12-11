@@ -1,5 +1,5 @@
-using System;
 using HarmonyLib;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -9,6 +9,8 @@ namespace RevelarFuncoes
     public static class BotaoImortal
     {
         private static ActionButton _botao;
+        private static SpriteRenderer _gr;
+        private static TMP_Text _label;
         private static string _ultimoTexto = "";
         private static bool _ultimoEstado;
         private static bool _primeiraVez = true;
@@ -18,10 +20,16 @@ namespace RevelarFuncoes
             // Clona o botao de kill: fica com o mesmo estilo dos botoes do jogo
             _botao = UnityEngine.Object.Instantiate(hud.KillButton, hud.KillButton.transform.parent);
             _botao.name = "BotaoImortal";
-            _botao.graphic.sprite = Icone.Escudo;
 
-            var traducao = _botao.buttonLabelText.GetComponent<TextTranslatorTMP>();
-            if (traducao != null) UnityEngine.Object.Destroy(traducao);
+            _gr = Refl.Get<SpriteRenderer>(_botao, "graphic") ?? _botao.GetComponentInChildren<SpriteRenderer>(true);
+            _label = Refl.Get<TMP_Text>(_botao, "buttonLabelText") ?? _botao.GetComponentInChildren<TMP_Text>(true);
+
+            if (_gr != null) _gr.sprite = Icone.Escudo;
+            if (_label != null)
+            {
+                var traducao = _label.GetComponent<TextTranslatorTMP>();
+                if (traducao != null) UnityEngine.Object.Destroy(traducao);
+            }
 
             var passivo = _botao.GetComponent<PassiveButton>();
             passivo.OnClick = new Button.ButtonClickedEvent();
@@ -65,10 +73,13 @@ namespace RevelarFuncoes
 
                 if (_primeiraVez || texto != _ultimoTexto || Plugin.Imortal != _ultimoEstado)
                 {
-                    _botao.buttonLabelText.text = texto;
-                    _botao.graphic.color = Plugin.Imortal && host
-                        ? new Color(0.35f, 1f, 0.45f, 1f)
-                        : new Color(1f, 1f, 1f, host ? 1f : 0.45f);
+                    if (_label != null) _label.text = texto;
+                    if (_gr != null)
+                    {
+                        _gr.color = Plugin.Imortal && host
+                            ? new Color(0.35f, 1f, 0.45f, 1f)
+                            : new Color(1f, 1f, 1f, host ? 1f : 0.45f);
+                    }
                     _ultimoTexto = texto;
                     _ultimoEstado = Plugin.Imortal;
                     _primeiraVez = false;
