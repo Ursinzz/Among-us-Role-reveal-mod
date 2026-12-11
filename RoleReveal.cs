@@ -10,24 +10,29 @@ namespace RevelarFuncoes
     }
 
     // Nome em cima do boneco (durante a partida)
-    [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.FixedUpdate))]
+    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
     public static class NomeNoMapa
     {
-        public static void Postfix(PlayerControl __instance)
+        public static void Postfix()
         {
             try
             {
                 if (ShipStatus.Instance == null) return;      // so durante a partida
-                var info = __instance.Data;
-                if (info == null || info.Disconnected) return;
-                var role = info.Role;
-                if (role == null) return;
-                var texto = __instance.cosmetics != null ? __instance.cosmetics.nameText : null;
-                if (texto == null) return;
 
-                string novo = "<size=70%>" + role.NiceName + "</size>\n" + info.PlayerName;
-                if (texto.text != novo) texto.text = novo;
-                texto.color = role.IsImpostor ? Cores.Vermelho : Cores.Azul;
+                foreach (var jogador in PlayerControl.AllPlayerControls)
+                {
+                    if (jogador == null) continue;
+                    var info = jogador.Data;
+                    if (info == null || info.Disconnected) continue;
+                    var role = info.Role;
+                    if (role == null) continue;
+                    var texto = jogador.cosmetics != null ? jogador.cosmetics.nameText : null;
+                    if (texto == null) continue;
+
+                    string novo = "<size=70%>" + role.NiceName + "</size>\n" + info.PlayerName;
+                    if (texto.text != novo) texto.text = novo;
+                    texto.color = role.IsImpostor ? Cores.Vermelho : Cores.Azul;
+                }
             }
             catch { }
         }
