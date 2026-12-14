@@ -51,7 +51,6 @@ namespace RevelarFuncoes
 
         private static void Alternar()
         {
-            if (AmongUsClient.Instance == null || !AmongUsClient.Instance.AmHost) return;
             Plugin.Imortal = !Plugin.Imortal;
         }
 
@@ -61,6 +60,7 @@ namespace RevelarFuncoes
             try
             {
                 var eu = PlayerControl.LocalPlayer;
+                // o botao fica visivel enquanto voce esta vivo (e tambem logo apos reviver)
                 bool mostrar = eu != null && eu.Data != null && !eu.Data.IsDead
                                && ShipStatus.Instance != null && MeetingHud.Instance == null
                                && hud.ReportButton != null && hud.ReportButton.isActiveAndEnabled;
@@ -68,17 +68,16 @@ namespace RevelarFuncoes
                 if (_botao.gameObject.activeSelf != mostrar) _botao.gameObject.SetActive(mostrar);
                 if (!mostrar) return;
 
-                bool host = AmongUsClient.Instance != null && AmongUsClient.Instance.AmHost;
-                string texto = !host ? "SO DONO" : (Plugin.Imortal ? "IMORTAL\nON" : "IMORTAL\nOFF");
+                string texto = Plugin.Imortal ? "IMORTAL\nON" : "IMORTAL\nOFF";
 
                 if (_primeiraVez || texto != _ultimoTexto || Plugin.Imortal != _ultimoEstado)
                 {
                     if (_label != null) _label.text = texto;
                     if (_gr != null)
                     {
-                        _gr.color = Plugin.Imortal && host
+                        _gr.color = Plugin.Imortal
                             ? new Color(0.35f, 1f, 0.45f, 1f)
-                            : new Color(1f, 1f, 1f, host ? 1f : 0.45f);
+                            : new Color(1f, 1f, 1f, 1f);
                     }
                     _ultimoTexto = texto;
                     _ultimoEstado = Plugin.Imortal;
